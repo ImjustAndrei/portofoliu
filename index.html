@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrei: site-uri, magazine online și aplicații web</title>
+<meta name="description" content="Trei proiecte construite de la zero, 14 exemple de site-uri 3D și prețurile de pornire pentru site-uri, magazine online, aplicații web și clipuri scurte.">
+<link rel="canonical" href="https://imjustandrei.github.io/portofoliu/"><meta property="og:type" content="website"><meta property="og:url" content="https://imjustandrei.github.io/portofoliu/"><meta property="og:title" content="Andrei: site-uri, magazine online și aplicații web"><meta property="og:description" content="Trei proiecte online și 14 exemple de site-uri cu modele 3D."><meta property="og:image" content="https://imjustandrei.github.io/portofoliu/previzualizare.jpg"><meta property="og:locale" content="ro_RO">
+<style>
+@font-face{font-family:A;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:A;src:url(archivo-ext.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{--navy:#0d1434;--sun:#ffc933;--lila:#e3e3f7;--blue:#1a49f5;--sky:#c4e6ff;--ink:#141a38}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.55 A,Arial,sans-serif;color:var(--ink);background:var(--lila)}
+a{color:inherit}a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.in{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--navy) 0 33.34%,var(--lila) 33.34% 66.67%,var(--sky) 66.67%)}
+.say{background:var(--sun);padding:1.5rem 0 2.6rem}
+.say p.top{display:flex;justify-content:space-between;gap:1rem;font-weight:600;margin-bottom:2.6rem}
+h1{font-size:clamp(2.5rem,6.6vw,5.4rem);font-stretch:112%;max-width:13ch}
+.say .lead{font-size:1.25rem;max-width:44ch;margin-top:1.2rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);height:clamp(230px,40vw,470px)}
+.trio a{display:block;padding-top:clamp(1.2rem,4vw,3.4rem)}
+.trio img{width:min(68%,270px);margin:auto;border-radius:clamp(12px,2.2vw,30px);border:clamp(3px,.6vw,8px) solid #05081a}
+.pro{padding:clamp(3.5rem,8vw,7rem) 0}
+.pro .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.pro.flip .in{grid-template-columns:7fr 5fr}.pro.flip .txt{order:2}
+.pro h2{font-size:clamp(2.2rem,5vw,3.9rem)}.pro p{margin-top:1.1rem;max-width:46ch}
+.pro .go{display:inline-block;margin-top:1.6rem;padding:.8rem 1.25rem;border-radius:8px;font-weight:700;text-decoration:none}
+.shot{border-radius:10px;width:100%}
+.c{background:var(--navy);color:#eef1ff}.c h2{color:var(--sun)}.c .go{background:var(--sun);color:var(--ink)}
+.y{background:var(--lila)}.y .go{background:var(--ink);color:#fff}
+.o{background:var(--blue);color:#fff}.o .go{background:#ff8a00;color:var(--ink)}
+.v{background:#3a1530;color:#fbeef4;padding:clamp(3.5rem,8vw,6.5rem) 0}
+.v .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.5rem);align-items:end}
+.v h2,.price h2,.end h2{font-size:clamp(2rem,4.4vw,3.3rem)}.v p{margin-top:1.1rem;max-width:42ch}
+.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.clips img{border-radius:8px}
+.dm{background:#17473a;color:#eef6f1;padding:clamp(3.5rem,8vw,7rem) 0}.dm h2{font-size:clamp(2.2rem,5vw,3.9rem);max-width:16ch}.dm p{margin-top:1.1rem;max-width:52ch}.dm a{display:block;margin-top:2.4rem;text-decoration:none}.dm img{width:100%;border-radius:10px}.dm span{display:block;margin-top:.9rem;max-width:52ch}.dm b{display:block;font-size:1.5rem;text-decoration:underline;text-underline-offset:.2em}.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}@media(max-width:780px){.two{grid-template-columns:1fr;gap:0}}
+.tri{display:grid;grid-template-columns:repeat(6,1fr);gap:0 2rem}.tri a{grid-column:span 2}.tri a:nth-child(n+10){grid-column:span 3}.tri b{font-size:1.3rem}@media(max-width:780px){.tri{display:block}}
+.price{background:var(--sky);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.dm .alt{margin-top:2.6rem}.dm .alt a{display:inline;margin:0;color:inherit;text-decoration:underline}
+.price dl{margin-top:2.2rem}.price dl div{display:grid;grid-template-columns:1.1fr 2fr 11rem;gap:.3rem 2rem;padding:1.25rem 0;border-top:2px solid var(--ink);align-items:baseline}
+dt{font-weight:800;font-size:1.3rem}dd{margin:0}dd.n{text-align:right;font-weight:800;font-size:1.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price .note{margin-top:1.4rem;max-width:64ch}
+.end{background:var(--sun);padding:clamp(3.5rem,8vw,6.5rem) 0}.end p{margin-top:1rem;max-width:46ch;font-size:1.2rem}
+.end .tel{display:inline-block;margin-top:1.6rem;font-size:clamp(1.7rem,5vw,3rem);font-weight:800}
+.end .tel{text-decoration-thickness:3px;text-underline-offset:.15em}.end .wa{display:inline-block;margin-top:1.3rem;padding:.8rem 1.25rem;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:780px){.pro .in,.pro.flip .in,.v .in{grid-template-columns:1fr}.pro.flip .txt{order:0}.price dl div{grid-template-columns:1fr}dd.n{text-align:left}.say p.top{margin-bottom:1.8rem}.trio img{width:84%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="say"><div class="in"><p class="top"><span>Andrei</span><a href="#preturi">Prețuri</a></p>
+<h1>Site-uri pe care clienții le țin minte.</h1>
+<p class="lead">Construiesc site-uri de prezentare, magazine online și aplicații web. Mai jos găsești trei proiecte ale mele, online, și 14 exemple de site-uri 3D, pentru 14 domenii.</p></div></div>
+<div class="hero"><div class="trio"><a href="#clipdat"><img src="clipdat-telefon.webp" width="780" height="1688" alt="ClipDAT pe telefon"></a><a href="#yon"><img src="yon-telefon.webp" width="780" height="1688" alt="Yon pe telefon"></a><a href="#ollipick"><img src="ollipick-telefon.webp" width="780" height="1688" alt="Ollipick pe telefon"></a></div></div></header>
+<main>
+<section class="pro c" id="clipdat"><div class="in"><div class="txt"><h2>ClipDAT</h2><p>Aplicație web care scoate clipuri scurte din videoclipuri lungi. Ștergi o frază din text și dispare din video.</p><p>Are editor, subtitrări cu diacritice, conturi, plăți cu cardul și șase limbi.</p><a class="go" href="https://clipdat.up.railway.app/ro">Deschide ClipDAT</a></div><img class="shot" src="clipdat-desktop.webp" width="1440" height="900" alt="Prima pagină ClipDAT"></div></section>
+<section class="pro y flip" id="yon"><div class="in"><div class="txt"><h2>Yon</h2><p>Aplicație pentru firme mici, cu trei unelte: una caută produse de vândut, una ține evidența clienților și a mesajelor, una planifică postările.</p><p>Se poate încerca fără cont.</p><a class="go" href="https://yon-eta.vercel.app/">Deschide Yon</a></div><img class="shot" src="yon-desktop.webp" width="1440" height="900" alt="Prima pagină Yon"></div></section>
+<section class="pro o" id="ollipick"><div class="in"><div class="txt"><h2>Ollipick</h2><p>Magazin online pe Shopify, cu temă făcută de la zero, în engleză. Mascota Olli stă de vorbă cu vizitatorii și îi ajută să găsească produsul potrivit.</p><a class="go" href="https://ollipick.myshopify.com/">Deschide Ollipick</a></div><img class="shot" src="ollipick-desktop.webp" width="1440" height="900" alt="Prima pagină Ollipick"></div></section>
+<section class="dm" id="demo"><div class="in"><h2>Cum ar putea arăta în domeniul tău</h2><p>Acestea sunt 14 exemple, cu firme, prețuri și date inventate. Rotești, apeși și vezi ce se schimbă.</p><p><strong>Pentru tine fac o copie 3D a locului tău</strong>, pe baza detaliilor pe care mi le dai: poze, dimensiuni, planuri, culori, servicii și prețuri. Cu cât primesc mai multe detalii, cu atât seamănă mai bine.</p>
+<a class="big" href="demo/rezidential-3d.html"><img src="demo-rezidential-3d.webp" width="1360" height="720" alt="Model 3D al unui bloc cu livadă în curte" loading="lazy"><span><b>Ansamblu rezidențial</b>Rotești clădirea, muți soarele și scoți apartamentul din bloc ca să vezi camerele.</span></a>
+<div class="two"><a href="demo/constructii-3d.html"><img src="demo-constructii-3d.webp" width="1360" height="850" alt="Model 3D al unui șantier cu macara și schele" loading="lazy"><span><b>Firmă de construcții</b>Clădirea se ridică pe măsură ce derulezi, de la săpătură la cheie.</span></a>
+<a href="demo/pensiune-3d.html"><img src="demo-pensiune-3d.webp" width="1360" height="850" alt="Model 3D al unei cabane de munte, toamna" loading="lazy"><span><b>Pensiune</b>Schimbi anotimpul, lași seara și te apropii de fiecare cameră.</span></a></div>
+<div class="tri"><a href="demo/restaurant-3d.html"><img src="demo-restaurant-3d.webp" width="1200" height="750" alt="Model 3D: un restaurant cu bar și terasă" loading="lazy"><span><b>Restaurant</b>Alegi masa direct din sală și vezi terasa seara, cu luminile aprinse.</span></a>
+<a href="demo/clinica-3d.html"><img src="demo-clinica-3d.webp" width="1200" height="750" alt="Model 3D: o clinică stomatologică" loading="lazy"><span><b>Clinică</b>Intri în fiecare cabinet și vezi ce se face acolo și cât costă.</span></a>
+<a href="demo/auto-3d.html"><img src="demo-auto-3d.webp" width="1200" height="750" alt="Model 3D: un service auto cu o mașină desfăcută" loading="lazy"><span><b>Service auto</b>Tragi de un cursor și mașina se desface în piese.</span></a>
+<a href="demo/salon-3d.html"><img src="demo-salon-3d.webp" width="1200" height="750" alt="Model 3D: un salon de coafură" loading="lazy"><span><b>Salon</b>Schimbi culoarea părului, apoi alegi serviciul.</span></a>
+<a href="demo/magazin-3d.html"><img src="demo-magazin-3d.webp" width="1200" height="750" alt="Model 3D: un magazin de obiecte pentru casă" loading="lazy"><span><b>Magazin</b>Vezi produsul de aproape și îl pui în coș.</span></a>
+<a href="demo/casa-3d.html"><img src="demo-casa-3d.webp" width="1200" height="750" alt="Model 3D: o casă cu grădină" loading="lazy"><span><b>Casă și meserii</b>Schimbi acoperișul, fațada, ferestrele și gardul.</span></a>
+<a href="demo/evenimente-3d.html"><img src="demo-evenimente-3d.webp" width="1200" height="750" alt="Model 3D: o sală de evenimente seara" loading="lazy"><span><b>Sală de evenimente</b>Alegi câți invitați ai și ce flori vrei, iar mesele se așază.</span></a>
+<a href="demo/veterinar-3d.html"><img src="demo-veterinar-3d.webp" width="1200" height="750" alt="Model 3D: un cabinet veterinar cu loc de joacă" loading="lazy"><span><b>Cabinet veterinar</b>Urmezi traseul unui câine, de la recepție la curte.</span></a>
+<a href="demo/sport-3d.html"><img src="demo-sport-3d.webp" width="1200" height="750" alt="Model 3D: o sală de sport cu ring de box" loading="lazy"><span><b>Sală de sport</b>Faci turul sălii și vezi orele fiecărui antrenament.</span></a>
+<a href="demo/educatie-3d.html"><img src="demo-educatie-3d.webp" width="1200" height="750" alt="Model 3D: o grădiniță cu loc de joacă" loading="lazy"><span><b>Grădiniță</b>Părinții văd grupele, masa și curtea înainte de prima zi.</span></a>
+<a href="demo/birou-3d.html"><img src="demo-birou-3d.webp" width="1200" height="750" alt="Model 3D: un birou cu patru departamente" loading="lazy"><span><b>Servicii pentru firme</b>Alegi problema și primești lista de acte și prețul.</span></a></div>
+<p class="alt">Există și versiuni animate, mai simple, pentru primele trei: <a href="demo/rezidential.html">ansamblul</a>, <a href="demo/constructii.html">șantierul</a> și <a href="demo/pensiune.html">pensiunea</a>.</p></div></section>
+<section class="v"><div class="in"><div><h2>Și clipuri scurte, gata de postat</h2><p>Pentru TikTok, Reels și Shorts. Trimiți filmările de pe telefon și primești clipuri montate, cu subtitrări și copertă. Cele de aici sunt făcute pentru ClipDAT.</p></div><div class="clips"><img src="clip-joc.webp" width="540" height="960" alt="Copertă de clip: joc cu bâlbe" loading="lazy"><img src="clip-km.webp" width="540" height="960" alt="Copertă de clip: Restul nu contează" loading="lazy"><img src="clip-atent.webp" width="540" height="960" alt="Copertă de clip: test de atenție" loading="lazy"></div></div></section>
+<section class="price" id="preturi"><div class="in"><h2>Prețuri de pornire</h2><dl>
+<div><dt>Pagină de prezentare</dt><dd>O singură pagină cu servicii, program, hartă și buton de apel.</dd><dd class="n">990 lei</dd></div>
+<div><dt>Site complet</dt><dd>Până la 5 pagini, formular de contact sau cerere de ofertă, două runde de modificări.</dd><dd class="n">1.900 lei</dd></div>
+<div><dt>Site animat</dt><dd>Pentru ansambluri rezidențiale, constructori și proiecte mari: prezentare interactivă, ca în versiunile animate.</dd><dd class="n">de la 4.900 lei</dd></div>
+<div><dt>Site cu model 3D</dt><dd>O copie 3D a clădirii sau a locului tău, de rotit și explorat, ca în exemple. O fac după pozele, dimensiunile, planurile și detaliile pe care mi le dai.</dd><dd class="n">de la 7.500 lei</dd></div>
+<div><dt>Magazin online</dt><dd>Până la 30 de produse încărcate, coș, plată și livrare configurate.</dd><dd class="n">3.900 lei</dd></div>
+<div><dt>Aplicație web</dt><dd>Programări, conturi de clienți sau alt sistem făcut pentru firma ta.</dd><dd class="n">de la 6.900 lei</dd></div>
+<div><dt>Clipuri scurte</dt><dd>4 clipuri de până la 40 de secunde, montate din filmările tale.</dd><dd class="n">600 lei</dd></div>
+<div><dt>Întreținere</dt><dd>Actualizări, copii de siguranță și mici modificări de text sau poze.</dd><dd class="n">99 lei pe lună</dd></div></dl>
+<p class="note">Domeniul, găzduirea și abonamentele la platforme precum Shopify se plătesc separat, direct pe numele firmei tale. Primești prețul final în scris înainte să începem.</p></div></section>
+</main>
+<footer class="end"><div class="in"><h2>Vrei să vezi cum ar arăta al tău?</h2><p>Spune-mi numele firmei și îți fac o schiță a primei pagini.</p><a class="tel" href="tel:+40724821967">0724 821 967</a><br><a class="wa" href="https://wa.me/40724821967">Scrie-mi pe WhatsApp</a></div></footer>
+</body></html>

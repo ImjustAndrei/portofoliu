@@ -1,0 +1,63 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Curtea cu Meri: site demonstrativ</title>
+<style>
+@font-face{font-family:P;src:url(poppins.woff2);font-weight:100 900}@font-face{font-family:P;src:url(poppins-ext.woff2);font-weight:100 900;unicode-range:U+0100-02FF}
+@font-face{font-family:A;src:url(../archivo.woff2);font-weight:100 900;font-stretch:62% 125%}@font-face{font-family:A;src:url(../archivo-ext.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02FF}
+:root{--g:#17473a;--p:#e8edf0;--r:#c8315a;--ink:#10231d}
+*{box-sizing:border-box;margin:0}body{font:400 1.04rem/1.6 A,Arial,sans-serif;color:var(--ink);background:var(--p)}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}.in{width:min(1200px,100% - 2.5rem);margin:auto}
+.demo{background:var(--ink);color:#fff;font-size:.88rem;padding:.55rem 0}.demo a{color:#fff}
+.sky{position:relative;transition:color .4s;padding-top:1.4rem;overflow:hidden}
+nav{display:flex;justify-content:space-between;font-weight:600}nav a{color:inherit}
+h1,h2{font-family:P}h1{font-weight:700;font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:1.06;letter-spacing:-.03em;max-width:15ch;margin-top:clamp(1.5rem,4vw,3rem)}
+.sub{max-width:42ch;margin-top:1rem;font-size:1.1rem}
+.sun{position:absolute;width:88px;height:88px;border-radius:50%;margin:-44px;pointer-events:none}
+#casa{display:block;width:100%;height:auto;position:relative;margin-top:1.5rem}
+.ap{cursor:pointer}.ap .w{transition:fill .5s}.ap:hover .f,.ap:focus .f,.ap.on .f{stroke:var(--r);stroke-width:5}.ap:focus{outline:none}.ap.off{opacity:.38}.ap{transition:opacity .3s}
+.ctl{position:sticky;bottom:0;z-index:3;background:var(--g);color:#fff;padding:1.3rem 0}.ctl .in{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center}
+.ctl label{display:flex;gap:1rem;align-items:center;flex:1 1 320px}input[type=range]{flex:1;accent-color:#ff9db8;min-width:120px}
+output{font-weight:700;min-width:3.4em;font-variant-numeric:tabular-nums}
+.fl{display:flex;gap:.4rem;flex-wrap:wrap}.fl button{border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:.35rem 1rem;cursor:pointer}.fl button[aria-pressed=true]{background:#fff;color:var(--g)}
+.fisa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);padding:clamp(2.5rem,6vw,5rem) 0;align-items:center}
+h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.12;letter-spacing:-.02em}.fisa table{border-collapse:collapse;width:100%;margin:1.3rem 0}td{padding:.6rem 0;border-bottom:1px solid #a9bab8}td+td{text-align:right;font-weight:600}
+#plan{width:100%;height:auto;background:#fff}#plan path,#plan line{stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.1s forwards}@keyframes d{to{stroke-dashoffset:0}}
+.cta{display:inline-block;background:var(--r);color:#fff;border:0;padding:.85rem 1.4rem;font-weight:600;border-radius:6px;cursor:pointer}
+.loc{background:var(--g);color:#fff;padding:clamp(2.5rem,6vw,5rem) 0}.loc ul{list-style:none;padding:0;margin-top:1.6rem}.loc li{display:grid;grid-template-columns:9rem 1fr 5rem;gap:1rem;align-items:center;padding:.55rem 0}.bar{height:12px;background:#ff9db8;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.see .bar{transform:none}
+@media(max-width:760px){.fisa{grid-template-columns:1fr}.loc li{grid-template-columns:6.5rem 1fr 4rem}#casa{width:150%;margin-left:-25%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#plan path,#plan line{stroke-dashoffset:0}}
+</style></head><body>
+<p class="demo"><span class="in" style="display:block">Site demonstrativ. Ansamblul, prețurile și distanțele sunt inventate. <a href="../index.html">Înapoi la portofoliu</a></span></p>
+<main><section class="sky" id="sky"><div class="sun" id="sun"></div><div class="in" style="position:relative"><nav><span>Curtea cu Meri</span><a href="#fisa">Apartamente</a></nav>
+<h1>Vezi ce lumină ai în casă, la orice oră.</h1><p class="sub">30 de apartamente în jurul unei livezi. Mută ora și apasă pe un balcon ca să vezi apartamentul.</p></div>
+<svg id="casa" viewBox="0 0 1200 560" role="group" aria-label="Fațada blocului cu apartamentele"></svg></section>
+<div class="ctl"><div class="in"><label>Ora <input id="ora" type="range" min="6" max="22" step=".25" value="6"><output id="oo">06:00</output></label><div class="fl" id="fl" role="group" aria-label="Număr de camere"></div></div></div>
+<section class="in fisa" id="fisa" aria-live="polite"><div id="txt"></div><svg id="plan" viewBox="0 0 520 380" role="img" aria-label="Planul apartamentului"></svg></section>
+<section class="loc" id="loc"><div class="in"><h2>Cât faci pe jos</h2><ul id="dist"></ul></div></section></main>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',casa=$('#casa'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const A=[];for(let e=4;e>=0;e--)for(let c=0;c<6;c++){const cam=[3,2,1,2,2,4][c],mp=[78,56,39,54,58,102][c]+e;A.push({nr:(e+1)*10+c+1,e,c,cam,mp,pret:Math.round(mp*(1850+e*45)/100)*100,st:['liber','liber','rezervat','liber','vandut','liber','liber'][(e*5+c*3)%7],or:c<2?'est':c<4?'sud':'vest'})}
+const X=c=>190+c*138,Y=e=>420-e*82;
+let s='<rect id="sol" y="515" width="1200" height="45" fill="#2d6a4f"/><rect x="172" y="70" width="856" height="446" fill="#f7f5ef"/><rect x="160" y="58" width="880" height="16" fill="#17473a"/>';
+A.forEach((a,i)=>{const x=X(a.c),y=Y(a.e);s+=`<g class="ap" tabindex="0" role="button" data-i="${i}" aria-label="Apartament ${a.nr}, ${a.cam} camere, ${a.st}"><rect class="f" x="${x}" y="${y}" width="120" height="68" fill="#17473a"/><rect class="w" x="${x+8}" y="${y+7}" width="50" height="54"/><rect class="w" x="${x+62}" y="${y+7}" width="50" height="54"/><path d="M${x-4} ${y+68}h128M${x-2} ${y+42}h124${Array.from({length:10},(_,k)=>`M${x+3+k*12.6} ${y+42}v26`).join('')}" stroke="#17473a" stroke-width="3" fill="none"/>${a.st=='vandut'?`<rect x="${x+8}" y="${y+7}" width="104" height="54" fill="#8b9a97"/>`:a.st=='rezervat'?`<circle cx="${x+110}" cy="${y+10}" r="9" fill="#c8315a"/>`:''}</g>`});
+for(const[x,k]of[[70,1.1],[128,.75],[1095,1],[1150,.7]])s+=`<g transform="translate(${x} 518) scale(${k})"><path d="M0 0V-70" stroke="#5d4632" stroke-width="11"/><circle cy="-108" r="52" fill="#3d8b61"/>${[[-20,-120],[14,-95],[25,-130],[-8,-86],[-34,-98]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#c8315a"/>`)}</g>`;
+casa.innerHTML=s+'<rect id="noapte" width="1200" height="560" fill="#0a1535" opacity="0" pointer-events="none"/>';
+const lin=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),C=[[6,[255,190,170],[255,226,190]],[9,[150,208,245],[224,241,250]],[15,[120,190,240],[216,238,250]],[19,[250,150,110],[255,214,150]],[20.5,[62,52,110],[200,110,130]],[22,[12,20,52],[34,44,92]]];
+function ora(h){let i=C.findIndex(c=>c[0]>=h);i=Math.max(1,i);const a=C[i-1],b=C[i],t=(h-a[0])/(b[0]-a[0]),n=Math.max(0,Math.min(1,(h-19)/2.2));
+$('#sky').style.background=`linear-gradient(rgb(${lin(a[1],b[1],t)}),rgb(${lin(a[2],b[2],t)}))`;$('#sky').style.color=n>.45?'#fff':'';
+const z=(h-6)/14;Object.assign($('#sun').style,{left:(innerWidth<760?6+z*88:44+z*52)+'%',top:(innerWidth<760?58:60)-Math.sin(Math.PI*Math.min(z,1.15))*(innerWidth<760?14:40)+'%',background:h>18||h<7.5?'#ff7d4d':'#ffd54a',opacity:h>20?0:1});
+$('#noapte').setAttribute('opacity',n*.42);
+casa.querySelectorAll('.ap').forEach((g,k)=>{const p=A[k],m={est:9,sud:13,vest:17}[p.or],l=Math.max(0,1-Math.abs(h-m)/4.5),on=n>.3&&(k*7)%5<3;g.querySelectorAll('.w').forEach(w=>w.setAttribute('fill',on?'#ffd777':`rgb(${lin([116,150,165],[255,236,170],l*(1-n))})`))});
+$('#ora').value=h;$('#oo').value=String(h|0).padStart(2,0)+':'+String(Math.round(h%1*60)).padStart(2,0)}
+let anim;$('#ora').oninput=e=>{cancelAnimationFrame(anim);ora(+e.target.value)};
+if(calm)ora(14);else{const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/3200));ora(6+8*(1-(1-k)**3));if(k<1)anim=requestAnimationFrame(f)})(t0)}
+let cam=0;['Toate','1 cameră','2 camere','3 camere','4 camere'].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{cam=i;[...$('#fl').children].forEach((x,j)=>x.setAttribute('aria-pressed',j==i));casa.querySelectorAll('.ap').forEach((g,k)=>g.classList.toggle('off',!!cam&&A[k].cam!=cam))};$('#fl').append(b)});
+function arata(i){const a=A[i];casa.querySelectorAll('.ap').forEach((g,k)=>g.classList.toggle('on',k==i));const L={est:'dimineața, spre est',sud:'la prânz, spre sud',vest:'după-amiaza, spre vest'}[a.or];
+$('#txt').innerHTML=`<h2>Apartamentul ${a.nr}</h2><table><tr><td>Camere</td><td>${a.cam}</td></tr><tr><td>Suprafață utilă</td><td>${a.mp} m²</td></tr><tr><td>Etaj</td><td>${a.e||'Parter'}</td></tr><tr><td>Soare direct</td><td>${L}</td></tr><tr><td>Preț</td><td>${a.st=='vandut'?'Vândut':a.pret.toLocaleString('ro-RO')+' €'}</td></tr></table>${a.st=='vandut'?'<p>Acest apartament e vândut. Alege unul cu ferestre luminoase.</p>':`<button class="cta">${a.st=='rezervat'?'Intră pe lista de așteptare':'Programează o vizită'}</button>`}`;
+const b=$('#txt .cta');if(b)b.onclick=()=>{b.textContent='Aici s-ar deschide formularul';b.disabled=true};
+const w=a.cam,P=['M20 20H500V360H20Z','M20 210H190M250 210H500'];if(w>1)P.push('M260 20V130M260 180V210');if(w>2)P.push('M380 210V280M380 330V360');if(w>3)P.push('M140 210V290M140 335V360');P.push('M190 210A60 60 0 0 1 250 270');
+const N=[['Living',w>1?140:260,120]];if(w>1)N.push(['Dormitor',380,120]);N.push(['Baie',w>3?80:w>2?90:100,290],['Bucătărie',w>2?300:380,320]);if(w>2)N.push(['Cameră',440,260]);if(w>3)N.push(['Birou',210,330]);
+$('#plan').innerHTML=P.map((d,k)=>`<path pathLength="1" d="${d}" fill="none" stroke="#17473a" stroke-width="${k==P.length-1?2:9}" style="animation-delay:${k*.12}s"/>`).join('')+N.map(n=>`<text x="${n[1]}" y="${n[2]}" text-anchor="middle" font-size="18" fill="#10231d">${n[0]}</text>`).join('')}
+casa.onclick=e=>{const g=e.target.closest('.ap');if(g){arata(+g.dataset.i);$('#fisa').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}};casa.onkeydown=e=>{const g=e.target.closest('.ap');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();arata(+g.dataset.i)}};arata(8);
+$('#dist').innerHTML=[['Parc',4],['Grădiniță',6],['Magazin',7],['Tramvai',9],['Școală',12]].map(d=>`<li><span>${d[0]}</span><span class="bar" style="width:${d[1]*8}%"></span><b>${d[1]} min</b></li>`).join('');
+new IntersectionObserver((e,o)=>e[0].isIntersecting&&($('#loc').classList.add('see'),o.disconnect()),{threshold:.3}).observe($('#loc'));
+</script></body></html>
