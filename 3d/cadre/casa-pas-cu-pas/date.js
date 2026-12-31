@@ -1,0 +1,1 @@
+window.SCENA={"units":[],"puncte":{},"cam":{"d":46,"h":12.5,"t":[0,0,3.6],"fov":36,"a0":-38,"span":0.42}}
