@@ -20,3 +20,6 @@ body{overflow-x:clip;font-size:1.06rem;line-height:1.6}h1,h2,h3{text-wrap:balanc
 @font-face{font-family:Poppins;src:url(poppins-ext.woff2);font-weight:600;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:Playfair;src:url(playfair-display.woff2);font-weight:400 900;font-display:swap}
 @font-face{font-family:Playfair;src:url(playfair-display-ext.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+
+.trei .pst{position:absolute;inset:0;z-index:-1}.trei .pst img{width:100%;height:100%;object-fit:cover;display:block}
+.trei.gata .pst{visibility:hidden;transition:visibility 0s .6s}
